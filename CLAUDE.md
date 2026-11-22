@@ -165,11 +165,11 @@ Guard: `tests/test_concurrency_event_loop.py`.
   Google's GA surface. vox keeps owning conversation memory (full prompt is the interaction `input`).
 - Falls back to `generateContent` (legacy but fully supported) on any failure; image inputs always
   use `generateContent`. Toggle with `VOX_GEMINI_USE_INTERACTIONS` (default on).
-- Gemini 3 uses an enum `thinking_level` (valid on google-genai ≥2.x). Interactions accepts only
-  `low`/`high` for Gemini 2.x and `low`/`medium`/`high` for current Gemini 3 models. Vox maps `minimal` to `low`.
+- Gemini 3+ and 4+ use an enum `thinking_level` (valid on google-genai ≥2.x). Interactions accepts
+  `low`/`medium`/`high` for Gemini 3.8 Flash and Gemini 4 models (google-genai 2.x `ThinkingLevel` caps at `high`). Vox maps `minimal` to `low` and `max` to `high`.
 
-### Moonshot (Kimi K3 and K2.6)
-- K3 uses `max_completion_tokens`, low/high/max reasoning effort (default max), and no thinking toggle.
+### Moonshot (Kimi K3.1 Pro, K3, and K2.6)
+- K3.1 Pro and K3 use `max_completion_tokens`, low/high/max reasoning effort (default max), and no thinking toggle.
 - K2.6 thinking mode requires `extra_body={'thinking': {'type': 'enabled'}}`
 - Temperature is not sent — Kimi K2 thinking ignores it ("not modifiable — do not pass explicitly"); `moonshot.py` always omits it
 - API endpoint: `api.moonshot.cn/v1`

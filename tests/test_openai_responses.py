@@ -46,14 +46,14 @@ def sdk_provider(monkeypatch):
     provider.close()
 
 
-@pytest.mark.parametrize("tier", ["astra", "sol", "luna"])
-def test_gpt6_uses_stateless_responses_without_fabricated_parameters(sdk_provider, tier):
+@pytest.mark.parametrize("model", ["gpt-6.2-astra", "gpt-6.2-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna"])
+def test_gpt6_uses_stateless_responses_without_fabricated_parameters(sdk_provider, model):
     provider, calls = sdk_provider
-    response = provider.generate_content("Exact prompt.", f"gpt-6-{tier}", max_output_tokens=345, temperature=0.3)
+    response = provider.generate_content("Exact prompt.", model, max_output_tokens=345, temperature=0.3)
     url, body = calls[0]
     assert url == "https://api.openai.com/v1/responses"
     assert body == {
-        "model": f"gpt-6-{tier}",
+        "model": model,
         "input": [{"role": "user", "content": [{"type": "input_text", "text": "Exact prompt."}]}],
         "store": False,
         "max_output_tokens": 345,
@@ -62,13 +62,13 @@ def test_gpt6_uses_stateless_responses_without_fabricated_parameters(sdk_provide
     assert response.usage == {"input_tokens": 7, "output_tokens": 3, "total_tokens": 10}
 
 
-@pytest.mark.parametrize("tier", ["astra", "sol", "luna"])
+@pytest.mark.parametrize("model", ["gpt-6.2-astra", "gpt-6.2-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna"])
 @pytest.mark.parametrize(
     "mode,effort", [("minimal", "low"), ("low", "low"), ("medium", "medium"), ("high", "high"), ("max", "max")]
 )
-def test_gpt6_explicit_thinking_mapping_reaches_wire(sdk_provider, tier, mode, effort):
+def test_gpt6_explicit_thinking_mapping_reaches_wire(sdk_provider, model, mode, effort):
     provider, calls = sdk_provider
-    provider.generate_content("Prompt", f"gpt-6-{tier}", thinking_mode=mode, top_p=0.2)
+    provider.generate_content("Prompt", model, thinking_mode=mode, top_p=0.2)
     assert calls[0][1]["reasoning"] == {"effort": effort}
     assert "top_p" not in calls[0][1]
 
@@ -106,14 +106,14 @@ def test_responses_preserves_explicit_roles_and_omits_output_limit(sdk_provider)
     assert "reasoning" not in body
 
 
-def test_gpt6_catalog_and_default_preserve_explicit_legacy_models(sdk_provider):
+def test_gpt6_catalog_and_default_retire_legacy_models(sdk_provider):
     provider, _ = sdk_provider
     models = provider.list_models()
     for category in ToolModelCategory:
-        assert provider.get_preferred_model(category, models) == "gpt-6-astra"
-    for model in ("gpt-5.1", "gpt-5.1-codex", "gpt-5", "o3-pro"):
-        assert provider._resolve_model_name(model) == model
-    for model in ("gpt-6-astra", "gpt-6-sol", "gpt-6-luna"):
+        assert provider.get_preferred_model(category, models) == "gpt-6.2-astra"
+    for retired in ("gpt-5.1", "gpt-5.1-codex", "gpt-5", "gpt-4.1", "o3", "o3-mini", "o3-pro", "o4-mini"):
+        assert not provider.validate_model_name(retired)
+    for model in ("gpt-6.2-astra", "gpt-6.2-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna"):
         capabilities = provider.get_capabilities(model)
         assert capabilities.context_window == 1_050_000
         assert capabilities.max_output_tokens == 128_000

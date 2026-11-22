@@ -7,15 +7,34 @@
   },
   "models": [
     {
-      "model_name": "gemini-3.8-flash",
-      "friendly_name": "Gemini 3.8 Flash",
+      "model_name": "gemini-4-argon",
+      "friendly_name": "Gemini 4 Argon",
       "aliases": [
-        "flash",
-        "gemini-3.8",
-        "gemini-flash"
+        "argon"
       ],
       "intelligence_score": 20,
-      "description": "Gemini 3.8 Flash - Stable multimodal reasoning (1M input, 64K output; low/medium/high thinking)",
+      "description": "Gemini 4 Argon - Frontier long-horizon reasoning (1M unified context, 64K standard output; low/medium/high thinking)",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "supports_extended_thinking": true,
+      "thinking_constraint": "always_on",
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": false,
+      "allow_code_generation": true,
+      "max_image_size_mb": 32.0
+    },
+    {
+      "model_name": "gemini-4-carbon",
+      "friendly_name": "Gemini 4 Carbon",
+      "aliases": [
+        "carbon"
+      ],
+      "intelligence_score": 20,
+      "description": "Gemini 4 Carbon - Heavy frontier reasoning (1M unified context, 64K standard output; low/medium/high thinking)",
       "context_window": 1048576,
       "max_output_tokens": 65536,
       "supports_extended_thinking": true,
@@ -30,18 +49,17 @@
       "max_image_size_mb": 32.0
     },
     {
-      "model_name": "gemini-2.5-pro",
-      "friendly_name": "Gemini 2.5 Pro (legacy)",
+      "model_name": "gemini-4-neon",
+      "friendly_name": "Gemini 4 Neon",
       "aliases": [
-        "gemini-2.5"
+        "neon"
       ],
-      "intelligence_score": 18,
-      "description": "Gemini 2.5 Pro (1M context) - Deep reasoning with always-on thinking, vision; legacy access for existing users only",
+      "intelligence_score": 19,
+      "description": "Gemini 4 Neon - High-efficiency reasoning and software engineering (1M unified context, 64K standard output; low/medium/high thinking)",
       "context_window": 1048576,
       "max_output_tokens": 65536,
-      "max_thinking_tokens": 32768,
       "supports_extended_thinking": true,
-      "thinking_constraint": "token_budget",
+      "thinking_constraint": "always_on",
       "supports_system_prompts": true,
       "supports_streaming": true,
       "supports_function_calling": true,
@@ -52,37 +70,38 @@
       "max_image_size_mb": 32.0
     },
     {
-      "model_name": "gemini-2.5-flash",
-      "friendly_name": "Gemini 2.5 Flash (legacy)",
+      "model_name": "gemini-4-hydrogen",
+      "friendly_name": "Gemini 4 Hydrogen",
       "aliases": [
-        "flash-2.5"
+        "hydrogen"
       ],
-      "intelligence_score": 14,
-      "description": "Gemini 2.5 Flash (1M context) - Fast reasoning with thinking support; legacy access for existing users only",
+      "intelligence_score": 18,
+      "description": "Gemini 4 Hydrogen - Fast agentic execution and coding (1M unified context, 64K standard output; low/medium/high thinking)",
       "context_window": 1048576,
       "max_output_tokens": 65536,
-      "max_thinking_tokens": 32768,
       "supports_extended_thinking": true,
-      "thinking_constraint": "token_budget",
+      "thinking_constraint": "always_on",
       "supports_system_prompts": true,
       "supports_streaming": true,
       "supports_function_calling": true,
       "supports_json_mode": true,
       "supports_images": true,
       "supports_temperature": true,
+      "allow_code_generation": true,
       "max_image_size_mb": 32.0
     },
     {
-      "model_name": "gemini-3.1-pro-preview",
-      "friendly_name": "Gemini 3.1 Pro Preview",
+      "model_name": "gemini-3.8-flash",
+      "friendly_name": "Gemini 3.8 Flash",
       "aliases": [
-        "gemini-3.1"
+        "flash",
+        "gemini-3.8",
+        "gemini-flash"
       ],
-      "intelligence_score": 20,
-      "description": "Gemini 3.1 Pro Preview (1M context) - Reasoning model with thinking_level API",
+      "intelligence_score": 18,
+      "description": "Gemini 3.8 Flash - Stable multimodal reasoning (1M input, 64K output; low/medium/high thinking)",
       "context_window": 1048576,
       "max_output_tokens": 65536,
-      "max_thinking_tokens": 32768,
       "supports_extended_thinking": true,
       "thinking_constraint": "always_on",
       "supports_system_prompts": true,

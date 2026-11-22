@@ -67,7 +67,22 @@ def native_wire(monkeypatch):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("model", ["kimi-k3", "grok-4.6", "claude-fable-5-1", "claude-opus-5-5", "gpt-6-astra"])
+@pytest.mark.parametrize(
+    "model",
+    [
+        "kimi-k3.1-pro",
+        "kimi-k3",
+        "grok-4.6",
+        "claude-fable-5-2",
+        "claude-fable-5-1",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5",
+        "claude-haiku-5-5",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol",
+        "gpt-6-astra",
+    ],
+)
 async def test_mcp_omitted_reasoning_preserves_native_default(native_wire, model):
     create = native_wire(model)
     result = await handle_call_tool("chat", {"prompt": "hello", "model": model})
@@ -79,7 +94,17 @@ async def test_mcp_omitted_reasoning_preserves_native_default(native_wire, model
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
-    "model,effort", [("kimi-k3", "max"), ("grok-4.6", "xhigh"), ("claude-fable-5-1", "max"), ("gpt-6-astra", "max")]
+    "model,effort",
+    [
+        ("kimi-k3.1-pro", "max"),
+        ("kimi-k3", "max"),
+        ("grok-4.6", "xhigh"),
+        ("claude-fable-5-2", "max"),
+        ("claude-sonnet-5-5", "max"),
+        ("claude-haiku-5-5", "max"),
+        ("gpt-6.2-astra", "max"),
+        ("gpt-6.2-sol", "max"),
+    ],
 )
 async def test_mcp_explicit_max_reaches_native_model_contract(native_wire, model, effort):
     create = native_wire(model)
@@ -98,14 +123,22 @@ async def test_mcp_explicit_max_reaches_native_model_contract(native_wire, model
 @pytest.mark.parametrize(
     "model,max_effort",
     [
+        ("openai/gpt-6.2-astra", "max"),
+        ("openai/gpt-6.2-sol", "max"),
         ("openai/gpt-6-astra", "max"),
         ("openai/gpt-6-sol", "max"),
         ("openai/gpt-6-luna", "max"),
+        ("moonshotai/kimi-k3.1-pro", "max"),
         ("moonshotai/kimi-k3", "max"),
         ("google/gemini-3.8-flash", "high"),
-        ("google/gemini-3.1-pro-preview", "high"),
+        ("google/gemini-4-argon", "high"),
+        ("google/gemini-4-carbon", "high"),
+        ("google/gemini-4-neon", "high"),
+        ("google/gemini-4-hydrogen", "high"),
         ("anthropic/claude-opus-5.5", "max"),
-        ("anthropic/claude-fable-5.1", "max"),
+        ("anthropic/claude-fable-5.2", "max"),
+        ("anthropic/claude-sonnet-5.5", "max"),
+        ("anthropic/claude-haiku-5.5", "max"),
         ("deepseek/deepseek-v4.1-flash", "max"),
         ("x-ai/grok-4.6", "xhigh"),
         ("x-ai/grok-4.7", "xhigh"),

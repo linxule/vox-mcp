@@ -117,31 +117,23 @@ class OpenAIModelProvider(RegistryBackedProviderMixin, OpenAICompatibleProvider)
             # Prefer the highest-capability GPT-6 tier for extended reasoning.
             preferred = find_first(
                 [
+                    "gpt-6.2-astra",
                     "gpt-6-astra",
-                    "gpt-5.1-codex",
-                    "gpt-5.1",
-                    "gpt-5-codex",
-                    "gpt-5-pro",
-                    "o3-pro",
-                    "gpt-5",
-                    "o3",
+                    "gpt-6.2-sol",
+                    "gpt-6-sol",
                 ]
             )
             return preferred if preferred else allowed_models[0]
 
         elif category == ToolModelCategory.FAST_RESPONSE:
-            # User-selected default: Astra, with Luna as an explicit alternative.
+            # User-selected default: Astra, with Sol/Luna as explicit alternatives.
             preferred = find_first(
                 [
+                    "gpt-6.2-astra",
                     "gpt-6-astra",
+                    "gpt-6.2-sol",
                     "gpt-6-luna",
-                    "gpt-5.1",
-                    "gpt-5.1-codex-mini",
-                    "gpt-5",
-                    "gpt-5-mini",
-                    "gpt-5-codex",
-                    "o4-mini",
-                    "o3-mini",
+                    "gpt-6-sol",
                 ]
             )
             return preferred if preferred else allowed_models[0]
@@ -150,16 +142,11 @@ class OpenAIModelProvider(RegistryBackedProviderMixin, OpenAICompatibleProvider)
             # User-selected default: Astra, with Sol as an explicit alternative.
             preferred = find_first(
                 [
+                    "gpt-6.2-astra",
                     "gpt-6-astra",
+                    "gpt-6.2-sol",
                     "gpt-6-sol",
-                    "gpt-5.1",
-                    "gpt-5.1-codex",
-                    "gpt-5",
-                    "gpt-5-codex",
-                    "gpt-5-pro",
-                    "gpt-5-mini",
-                    "o4-mini",
-                    "o3-mini",
+                    "gpt-6-luna",
                 ]
             )
             return preferred if preferred else allowed_models[0]

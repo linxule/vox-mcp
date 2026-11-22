@@ -35,6 +35,32 @@ class AnthropicModelProvider(ModelProvider):
     #     here: the OpenRouter registry already binds them, and colliding
     #     would silently re-route users who configure both providers.
     SUPPORTED_MODELS = MODEL_CAPABILITIES = {
+        "claude-fable-5-2": ModelCapabilities(
+            provider=ProviderType.ANTHROPIC,
+            model_name="claude-fable-5-2",
+            friendly_name="Claude Fable 5.2",
+            intelligence_score=20,
+            context_window=1_000_000,
+            max_output_tokens=128_000,
+            supports_extended_thinking=True,
+            thinking_constraint=EffortLevelThinkingConstraint(
+                effort_map={"minimal": "low", "low": "low", "medium": "medium", "high": "high", "max": "max"},
+                default_mode="high",
+            ),
+            supports_system_prompts=True,
+            supports_streaming=True,
+            supports_function_calling=True,
+            supports_json_mode=True,
+            supports_images=True,
+            max_image_size_mb=10.0,
+            supports_temperature=False,  # rejects non-default temperature/top_p/top_k
+            allow_code_generation=True,
+            aliases=["fable", "fable5.2", "fable-5.2", "claude-fable-5.2"],
+            description=(
+                "Claude Fable 5.2 (1M context) - Demanding reasoning and long-horizon agentic work; "
+                "adaptive thinking always on; default effort high"
+            ),
+        ),
         "claude-fable-5-1": ModelCapabilities(
             provider=ProviderType.ANTHROPIC,
             model_name="claude-fable-5-1",
@@ -55,9 +81,9 @@ class AnthropicModelProvider(ModelProvider):
             max_image_size_mb=10.0,
             supports_temperature=False,  # rejects non-default temperature/top_p/top_k
             allow_code_generation=True,
-            aliases=["fable", "fable5.1", "fable-5.1", "claude-fable-5.1"],
+            aliases=["fable5.1", "fable-5.1", "claude-fable-5.1"],
             description=(
-                "Claude Fable 5.1 (1M context) - Anthropic's most capable widely released model; "
+                "Claude Fable 5.1 (1M context) - Previous Fable snapshot; "
                 "adaptive thinking always on; default effort high"
             ),
         ),
@@ -83,6 +109,51 @@ class AnthropicModelProvider(ModelProvider):
             allow_code_generation=True,
             aliases=["opus5.5", "opus-5.5", "claude-opus-5.5"],
             description="Claude Opus 5.5 (1M context) - Complex agentic coding and knowledge work; adaptive thinking always on, default effort medium",
+        ),
+        "claude-sonnet-5-5": ModelCapabilities(
+            provider=ProviderType.ANTHROPIC,
+            model_name="claude-sonnet-5-5",
+            friendly_name="Claude Sonnet 5.5",
+            intelligence_score=18,
+            context_window=1_000_000,
+            max_output_tokens=128_000,
+            supports_extended_thinking=True,
+            thinking_constraint=EffortLevelThinkingConstraint(
+                effort_map={"minimal": "low", "low": "low", "medium": "medium", "high": "high", "max": "max"},
+                default_mode="medium",
+            ),
+            supports_system_prompts=True,
+            supports_streaming=True,
+            supports_function_calling=True,
+            supports_json_mode=True,
+            supports_images=True,
+            max_image_size_mb=10.0,
+            supports_temperature=False,  # rejects non-default temperature/top_p/top_k
+            allow_code_generation=True,
+            aliases=["sonnet5.5", "sonnet-5.5", "claude-sonnet-5.5"],
+            description="Claude Sonnet 5.5 (1M context) - Balanced speed and intelligence; adaptive thinking always on, default effort medium",
+        ),
+        "claude-haiku-5-5": ModelCapabilities(
+            provider=ProviderType.ANTHROPIC,
+            model_name="claude-haiku-5-5",
+            friendly_name="Claude Haiku 5.5",
+            intelligence_score=15,
+            context_window=1_000_000,
+            max_output_tokens=128_000,
+            supports_extended_thinking=True,
+            thinking_constraint=EffortLevelThinkingConstraint(
+                effort_map={"minimal": "low", "low": "low", "medium": "medium", "high": "high", "max": "max"},
+                default_mode="medium",
+            ),
+            supports_system_prompts=True,
+            supports_streaming=True,
+            supports_function_calling=True,
+            supports_json_mode=True,
+            supports_images=True,
+            max_image_size_mb=10.0,
+            supports_temperature=False,  # rejects non-default temperature/top_p/top_k
+            aliases=["haiku5.5", "haiku-5.5", "claude-haiku-5.5"],
+            description="Claude Haiku 5.5 (1M context) - High-volume, latency-sensitive tasks; adaptive thinking always on, default effort medium",
         ),
         "claude-fable-5": ModelCapabilities(
             provider=ProviderType.ANTHROPIC,
@@ -228,10 +299,13 @@ class AnthropicModelProvider(ModelProvider):
         """Prefer the current flagship while respecting the caller's allowlist."""
         for model in [
             "claude-opus-5-5",
+            "claude-fable-5-2",
             "claude-fable-5-1",
+            "claude-sonnet-5-5",
             "claude-fable-5",
             "claude-opus-4-8",
             "claude-sonnet-5",
+            "claude-haiku-5-5",
             "claude-haiku-4-5",
             "claude-3-opus",
         ]:

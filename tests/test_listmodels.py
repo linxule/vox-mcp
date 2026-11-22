@@ -66,7 +66,7 @@ class TestListModelsTool:
             # Check Gemini shows as configured
             assert "Google Gemini ✅" in content
             assert "`flash` → `gemini-3.8-flash`" in content
-            assert "`gemini-3.1` → `gemini-3.1-pro-preview`" in content
+            assert "`argon` → `gemini-4-argon`" in content
             assert "1M context" in content
             assert "Supports structured code generation" in content
 
@@ -95,7 +95,7 @@ class TestListModelsTool:
             assert "X.AI (Grok) ✅" in content
 
             # Check models are listed
-            assert "`o3`" in content
+            assert "`gpt-6.2-astra`" in content
             assert "`grok`" in content
 
             # Check summary

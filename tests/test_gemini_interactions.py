@@ -50,11 +50,11 @@ def test_interactions_path_omits_temperature_when_unset():
     provider, client = _provider_with_mock_client()
     client.interactions.create.return_value = _fake_interaction()
 
-    resp = provider.generate_content(prompt="hi", model_name="gemini-2.5-flash", temperature=None)
+    resp = provider.generate_content(prompt="hi", model_name="gemini-3.8-flash", temperature=None)
 
     client.interactions.create.assert_called_once()
     kwargs = client.interactions.create.call_args[1]
-    assert kwargs["model"] == "gemini-2.5-flash"
+    assert kwargs["model"] == "gemini-3.8-flash"
     assert kwargs["input"] == "hi"
     assert kwargs["store"] is False
     # No fabricated temperature; the model uses its own default.
@@ -75,7 +75,7 @@ def test_interactions_path_forwards_explicit_temperature():
     provider, client = _provider_with_mock_client()
     client.interactions.create.return_value = _fake_interaction()
 
-    provider.generate_content(prompt="hi", model_name="gemini-2.5-flash", temperature=0.4)
+    provider.generate_content(prompt="hi", model_name="gemini-3.8-flash", temperature=0.4)
 
     kwargs = client.interactions.create.call_args[1]
     assert kwargs["generation_config"]["temperature"] == 0.4
@@ -86,7 +86,7 @@ def test_interactions_path_sets_thinking_level_for_gemini3():
     provider, client = _provider_with_mock_client()
     client.interactions.create.return_value = _fake_interaction()
 
-    provider.generate_content(prompt="hi", model_name="gemini-3.1", temperature=None, thinking_mode="medium")
+    provider.generate_content(prompt="hi", model_name="gemini-3.8-flash", temperature=None, thinking_mode="medium")
 
     kwargs = client.interactions.create.call_args[1]
     # Gemini 3 accepts low/medium/high on Interactions.
@@ -94,17 +94,16 @@ def test_interactions_path_sets_thinking_level_for_gemini3():
 
 
 @patch.dict(os.environ, {"VOX_GEMINI_USE_INTERACTIONS": "true"})
-def test_interactions_path_sets_thinking_level_for_gemini2x():
-    """Regression (Kimi finding 3): Gemini 2.x thinking must map to thinking_level
-    on Interactions (was silently dropped). 2.x accepts only low/high, so
-    medium/high/max collapse to high and minimal/low to low."""
+def test_interactions_path_sets_thinking_level_for_gemini4():
+    """Gemini 4 models map thinking_mode to thinking_level on Interactions."""
     provider, client = _provider_with_mock_client()
     client.interactions.create.return_value = _fake_interaction()
 
-    provider.generate_content(prompt="hi", model_name="gemini-2.5-pro", temperature=None, thinking_mode="medium")
+    provider.generate_content(prompt="hi", model_name="gemini-4-argon", temperature=None, thinking_mode="medium")
 
     kwargs = client.interactions.create.call_args[1]
-    assert kwargs["generation_config"]["thinking_level"] == "high"
+    assert kwargs["model"] == "gemini-4-argon"
+    assert kwargs["generation_config"]["thinking_level"] == "medium"
 
 
 @patch.dict(os.environ, {"VOX_GEMINI_USE_INTERACTIONS": "true"})
@@ -114,7 +113,7 @@ def test_interactions_failure_falls_back_to_generate_content():
     client.interactions.create.side_effect = TypeError("interactions surface unavailable")
     client.models.generate_content.return_value = _fake_generate_content_response()
 
-    resp = provider.generate_content(prompt="hi", model_name="gemini-2.5-flash", temperature=None)
+    resp = provider.generate_content(prompt="hi", model_name="gemini-3.8-flash", temperature=None)
 
     client.interactions.create.assert_called_once()
     client.models.generate_content.assert_called_once()
@@ -128,7 +127,7 @@ def test_disabled_flag_uses_generate_content_directly():
     provider, client = _provider_with_mock_client()
     client.models.generate_content.return_value = _fake_generate_content_response(text="direct gc")
 
-    resp = provider.generate_content(prompt="hi", model_name="gemini-2.5-flash", temperature=None)
+    resp = provider.generate_content(prompt="hi", model_name="gemini-3.8-flash", temperature=None)
 
     client.interactions.create.assert_not_called()
     client.models.generate_content.assert_called_once()
@@ -141,8 +140,8 @@ def test_images_use_generate_content_not_interactions():
     provider, client = _provider_with_mock_client()
     client.models.generate_content.return_value = _fake_generate_content_response(text="vision")
 
-    # gemini-2.5-flash supports images per conf; provider falls through to models path.
-    provider.generate_content(prompt="describe", model_name="gemini-2.5-flash", temperature=None, images=["/tmp/x.png"])
+    # gemini-3.8-flash supports images per conf; provider falls through to models path.
+    provider.generate_content(prompt="describe", model_name="gemini-3.8-flash", temperature=None, images=["/tmp/x.png"])
 
     client.interactions.create.assert_not_called()
     client.models.generate_content.assert_called_once()

@@ -24,12 +24,12 @@ Send a prompt, optionally attach files or images, pick a model (or let the agent
 
 | Provider | Environment variable | Built-in preference or route |
 |----------|----------------------|------------------------------|
-| Google Gemini | `GEMINI_API_KEY` | `gemini-3.8-flash`; `gemini-3.1-pro-preview` for extended reasoning |
-| OpenAI | `OPENAI_API_KEY` | `gpt-6-astra` |
-| Anthropic | `ANTHROPIC_API_KEY` | `claude-opus-5-5`, then `claude-fable-5-1` |
+| Google Gemini | `GEMINI_API_KEY` | `gemini-3.8-flash`; `gemini-4-argon` for extended reasoning |
+| OpenAI | `OPENAI_API_KEY` | `gpt-6.2-astra` |
+| Anthropic | `ANTHROPIC_API_KEY` | `claude-opus-5-5`, then `claude-fable-5-2` |
 | xAI | `XAI_API_KEY` | `grok-4.6` |
 | DeepSeek | `DEEPSEEK_API_KEY` | `deepseek-flash` (V4.1 Flash) |
-| Moonshot (Kimi) | `MOONSHOT_API_KEY` | `kimi-k3` |
+| Moonshot (Kimi) | `MOONSHOT_API_KEY` | `kimi-k3.1-pro` |
 | OpenRouter | `OPENROUTER_API_KEY` | Explicit OpenRouter model ID or curated alias |
 | Cloudflare AI Gateway | `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` | `cloudflare/<provider>/<model>` |
 | Vercel AI Gateway | `VERCEL_AI_GATEWAY_API_KEY` or `AI_GATEWAY_API_KEY` | `vercel/<provider>/<model>` |
@@ -37,8 +37,9 @@ Send a prompt, optionally attach files or images, pick a model (or let the agent
 
 These are preferences within each provider. With `auto`, the calling agent chooses
 an available model; if Vox must choose, its existing provider priority applies.
-An explicit model or configured default takes precedence. GPT-6 Sol/Luna, Grok 4.7,
-Claude Fable 5.1, Sonnet 5, and Haiku 4.5 remain selectable. Claude 3 Opus's pinned
+An explicit model or configured default takes precedence. Gemini 4 (Argon, Carbon,
+Neon, Hydrogen), GPT-6.2 Sol, GPT-6 Astra/Sol/Luna, Grok 4.7, Claude Fable 5.2/5.1,
+Sonnet 5.5/5, Haiku 5.5/4.5, and Kimi K3 remain selectable. Claude 3 Opus's pinned
 snapshot is preserved for accounts with access.
 
 See [model selections and verification sources](https://github.com/linxule/vox-mcp/blob/main/MODEL_SELECTION.md) for provider preferences, exact API IDs, and reasoning behavior.
@@ -219,8 +220,9 @@ uvx vox-mcp config set-default gpt-6-astra
 uvx vox-mcp config show
 ```
 
-Replace `gpt-6-astra` with any available model ID, such as `kimi-k3`, `grok-4.6`,
-`claude-opus-5-5`, `claude-fable-5-1`, `deepseek-flash`, or `gemini-3.8-flash`.
+Replace `gpt-6-astra` with any available model ID, such as `gpt-6.2-astra`, `kimi-k3.1-pro`,
+`grok-4.6`, `claude-opus-5-5`, `claude-fable-5-2`, `deepseek-flash`, `gemini-4-argon`,
+or `gemini-3.8-flash`.
 To remove the saved preference, run `uvx vox-mcp config reset-default`.
 
 For a source checkout, use `uv run vox-mcp config ...`. Preferences are stored in
@@ -228,7 +230,7 @@ For a source checkout, use `uv run vox-mcp config ...`. Preferences are stored i
 model preferences, not API keys. Commands make no model requests and do not need
 provider credentials. Use `listmodels` in your connected MCP client to choose an
 available ID or alias. Explicit gateway routes such as
-`vercel/google/gemini-3.1-pro-preview` can also be saved. IDs are preserved exactly;
+`vercel/google/gemini-4-argon` can also be saved. IDs are preserved exactly;
 saving a default does not verify your account's access to that model.
 
 Restart or reconnect Vox after changing settings. `config show` prints the saved
@@ -270,11 +272,11 @@ native provider. Bare model names keep their existing routing behavior.
 CLOUDFLARE_API_TOKEN=your-cloudflare-token
 CLOUDFLARE_ACCOUNT_ID=your-account-id
 CLOUDFLARE_GATEWAY_ID=default
-CLOUDFLARE_MODELS=openai/gpt-5.5
+CLOUDFLARE_MODELS=openai/gpt-6.2-sol
 ```
 
 ```json
-{"prompt": "Explain quorum consensus.", "model": "cloudflare/openai/gpt-5.5"}
+{"prompt": "Explain quorum consensus.", "model": "cloudflare/openai/gpt-6.2-sol"}
 ```
 
 Vox uses the [Cloudflare account REST API](https://developers.cloudflare.com/ai-gateway/usage/rest-api/)

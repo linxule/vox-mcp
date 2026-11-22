@@ -64,7 +64,7 @@ class TestModelProviderRegistry:
         """Test getting provider for a specific model"""
         ModelProviderRegistry.register_provider(ProviderType.GOOGLE, GeminiModelProvider)
 
-        provider = ModelProviderRegistry.get_provider_for_model("gemini-2.5-flash")
+        provider = ModelProviderRegistry.get_provider_for_model("gemini-3.8-flash")
 
         assert provider is not None
         assert isinstance(provider, GeminiModelProvider)
@@ -95,18 +95,18 @@ class TestGeminiProvider:
         """Test getting model capabilities"""
         provider = GeminiModelProvider(api_key="test-key")
 
-        capabilities = provider.get_capabilities("gemini-2.5-flash")
+        capabilities = provider.get_capabilities("gemini-3.8-flash")
 
         assert capabilities.provider == ProviderType.GOOGLE
-        assert capabilities.model_name == "gemini-2.5-flash"
+        assert capabilities.model_name == "gemini-3.8-flash"
         assert capabilities.context_window == 1_048_576
         assert capabilities.supports_extended_thinking
 
     def test_get_capabilities_pro_model(self):
-        """Test getting capabilities for Pro model with thinking support"""
+        """Test getting capabilities for Gemini 4 frontier model with thinking support"""
         provider = GeminiModelProvider(api_key="test-key")
 
-        capabilities = provider.get_capabilities("gemini-2.5-pro")
+        capabilities = provider.get_capabilities("gemini-4-argon")
 
         assert capabilities.supports_extended_thinking
 
@@ -115,7 +115,7 @@ class TestGeminiProvider:
         provider = GeminiModelProvider(api_key="test-key")
 
         assert provider.validate_model_name("flash")
-        assert provider.validate_model_name("gemini-3.1")
+        assert provider.validate_model_name("argon")
 
         capabilities = provider.get_capabilities("flash")
         assert capabilities.model_name == "gemini-3.8-flash"
@@ -141,11 +141,11 @@ class TestGeminiProvider:
 
         provider = GeminiModelProvider(api_key="test-key")
 
-        response = provider.generate_content(prompt="Test prompt", model_name="gemini-2.5-flash", temperature=0.7)
+        response = provider.generate_content(prompt="Test prompt", model_name="gemini-3.8-flash", temperature=0.7)
 
         assert isinstance(response, ModelResponse)
         assert response.content == "Generated content"
-        assert response.model_name == "gemini-2.5-flash"
+        assert response.model_name == "gemini-3.8-flash"
         assert response.provider == ProviderType.GOOGLE
         assert response.usage["input_tokens"] == 10
         assert response.usage["output_tokens"] == 20
@@ -175,67 +175,59 @@ class TestOpenAIProvider:
         assert provider.organization == "test-org"
         assert provider.get_provider_type() == ProviderType.OPENAI
 
-    def test_get_capabilities_o3(self):
-        """Test getting O3 model capabilities"""
+    def test_get_capabilities_gpt62_astra(self):
+        """Test getting GPT-6.2 Astra model capabilities"""
         provider = OpenAIModelProvider(api_key="test-key")
 
-        capabilities = provider.get_capabilities("o3-mini")
+        capabilities = provider.get_capabilities("gpt-6.2-astra")
 
         assert capabilities.provider == ProviderType.OPENAI
-        assert capabilities.model_name == "o3-mini"
-        assert capabilities.context_window == 200_000
-        assert not capabilities.supports_extended_thinking
+        assert capabilities.model_name == "gpt-6.2-astra"
+        assert capabilities.context_window == 1_050_000
+        assert capabilities.supports_extended_thinking
+        assert capabilities.use_openai_response_api
 
-    def test_get_capabilities_o4_mini(self):
-        """Test getting O4-mini model capabilities"""
+    def test_get_capabilities_gpt62_sol(self):
+        """Test getting GPT-6.2 Sol model capabilities"""
         provider = OpenAIModelProvider(api_key="test-key")
 
-        capabilities = provider.get_capabilities("o4-mini")
+        capabilities = provider.get_capabilities("gpt-6.2-sol")
 
         assert capabilities.provider == ProviderType.OPENAI
-        assert capabilities.model_name == "o4-mini"
-        assert capabilities.context_window == 200_000
-        assert not capabilities.supports_extended_thinking
-        # Check temperature constraint is fixed at 1.0
-        assert capabilities.temperature_constraint.value == 1.0
+        assert capabilities.model_name == "gpt-6.2-sol"
+        assert capabilities.context_window == 1_050_000
+        assert capabilities.supports_extended_thinking
+        assert not capabilities.supports_temperature
 
     def test_validate_model_names(self):
         """Test model name validation"""
         provider = OpenAIModelProvider(api_key="test-key")
 
-        assert provider.validate_model_name("o3")
-        assert provider.validate_model_name("o3mini")
-        assert provider.validate_model_name("o3-mini")  # Backwards compatibility
-        assert provider.validate_model_name("o4-mini")
-        assert provider.validate_model_name("o4mini")
-        assert provider.validate_model_name("o4-mini")
-        assert provider.validate_model_name("gpt-5.1")
-        assert provider.validate_model_name("gpt-5.1-codex")
-        assert provider.validate_model_name("gpt-5.1-codex-mini")
+        assert provider.validate_model_name("gpt-6.2-astra")
+        assert provider.validate_model_name("gpt6.2-astra")
+        assert provider.validate_model_name("gpt-6.2-sol")
+        assert provider.validate_model_name("gpt6.2-sol")
+        assert provider.validate_model_name("gpt-6-astra")
+        assert provider.validate_model_name("gpt-6-sol")
+        assert provider.validate_model_name("gpt-6-luna")
+        assert not provider.validate_model_name("o3")
+        assert not provider.validate_model_name("gpt-5.1")
         assert not provider.validate_model_name("gpt-4o")
         assert not provider.validate_model_name("invalid-model")
 
-    def test_openai_models_do_not_support_extended_thinking(self):
+    def test_openai_models_support_extended_thinking(self):
         """OpenAI catalogue exposes extended thinking capability via ModelCapabilities."""
         provider = OpenAIModelProvider(api_key="test-key")
 
-        aliases = ["o3", "o3mini", "o3-mini", "o4-mini", "o4mini"]
-        for alias in aliases:
-            assert not provider.get_capabilities(alias).supports_extended_thinking
+        for alias in ("gpt-6.2-astra", "gpt-6.2-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna"):
+            assert provider.get_capabilities(alias).supports_extended_thinking
 
-    def test_gpt51_family_capabilities(self):
-        """Ensure GPT-5.1 family exposes correct capability flags."""
+    def test_gpt6_family_capabilities(self):
+        """Ensure GPT-6 family exposes correct capability flags."""
         provider = OpenAIModelProvider(api_key="test-key")
 
-        base = provider.get_capabilities("gpt-5.1")
-        assert base.supports_streaming
-        assert base.allow_code_generation
-
-        codex = provider.get_capabilities("gpt-5.1-codex")
-        assert not codex.supports_streaming
-        assert codex.use_openai_response_api
-        assert codex.allow_code_generation
-
-        codex_mini = provider.get_capabilities("gpt-5.1-codex-mini")
-        assert codex_mini.supports_streaming
-        assert codex_mini.allow_code_generation
+        for model_name in ("gpt-6.2-astra", "gpt-6.2-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna"):
+            caps = provider.get_capabilities(model_name)
+            assert caps.supports_streaming
+            assert caps.use_openai_response_api
+            assert caps.allow_code_generation

@@ -58,10 +58,10 @@ class TestOpenRouterProvider:
         provider = OpenRouterProvider(api_key="test-key")
 
         # Test with a model in the registry (using alias)
-        caps = provider.get_capabilities("o3")
+        caps = provider.get_capabilities("opus")
         assert caps.provider == ProviderType.OPENROUTER
-        assert caps.model_name == "openai/o3"  # Resolved name
-        assert caps.friendly_name == "OpenRouter (openai/o3)"
+        assert caps.model_name == "anthropic/claude-opus-5.5"  # Resolved name
+        assert caps.friendly_name == "OpenRouter (anthropic/claude-opus-5.5)"
 
         # Test with a model not in registry - should raise error
         with pytest.raises(ValueError, match="Unsupported model 'unknown-model' for provider openrouter"):
@@ -80,33 +80,32 @@ class TestOpenRouterProvider:
 
         # Test alias resolution
         assert provider._resolve_model_name("opus") == "anthropic/claude-opus-5.5"
-        assert provider._resolve_model_name("sonnet") == "anthropic/claude-sonnet-5"
-        assert provider._resolve_model_name("o3") == "openai/o3"
-        assert provider._resolve_model_name("o3-mini") == "openai/o3-mini"
-        assert provider._resolve_model_name("o3mini") == "openai/o3-mini"
-        assert provider._resolve_model_name("o4-mini") == "openai/o4-mini"
-        assert provider._resolve_model_name("o4-mini") == "openai/o4-mini"
-        assert provider._resolve_model_name("haiku") == "anthropic/claude-haiku-4.5"
-        # Removed Anthropic version aliases are not retained; native Anthropic owns versioned aliases.
+        assert provider._resolve_model_name("sonnet") == "anthropic/claude-sonnet-5.5"
+        assert provider._resolve_model_name("haiku") == "anthropic/claude-haiku-5.5"
+        assert provider._resolve_model_name("pro") == "google/gemini-4-argon"
+        assert provider._resolve_model_name("flash") == "google/gemini-3.8-flash"
+        assert provider._resolve_model_name("kimi") == "moonshotai/kimi-k3.1-pro"
+        # Removed Anthropic version aliases and retired models are not retained.
         assert provider._resolve_model_name("sonnet4.1") == "sonnet4.1"
         assert provider._resolve_model_name("sonnet4.5") == "sonnet4.5"
+        assert provider._resolve_model_name("o3") == "o3"
+        assert provider._resolve_model_name("r1") == "r1"
         assert provider._resolve_model_name("mistral") == "mistralai/mistral-large-2512"
         assert provider._resolve_model_name("grok-4.5") == "x-ai/grok-4.5"
         assert provider._resolve_model_name("grok45") == "x-ai/grok-4.5"
         assert provider._resolve_model_name("grok") == "x-ai/grok-4.6"
         assert provider._resolve_model_name("grok43") == "x-ai/grok-4.3"
         assert provider._resolve_model_name("deepseek") == "deepseek/deepseek-v4.1-flash"
-        assert provider._resolve_model_name("r1") == "deepseek/deepseek-r1-0528"
 
         # Test case-insensitive
         assert provider._resolve_model_name("OPUS") == "anthropic/claude-opus-5.5"
-        assert provider._resolve_model_name("SONNET") == "anthropic/claude-sonnet-5"
-        assert provider._resolve_model_name("O3") == "openai/o3"
+        assert provider._resolve_model_name("SONNET") == "anthropic/claude-sonnet-5.5"
+        assert provider._resolve_model_name("KIMI") == "moonshotai/kimi-k3.1-pro"
         assert provider._resolve_model_name("Mistral") == "mistralai/mistral-large-2512"
 
         # Test direct model names (should pass through unchanged)
         assert provider._resolve_model_name("anthropic/claude-opus-4.8") == "anthropic/claude-opus-4.8"
-        assert provider._resolve_model_name("openai/o3") == "openai/o3"
+        assert provider._resolve_model_name("openai/gpt-6.2-astra") == "openai/gpt-6.2-astra"
 
         # Test unknown models pass through
         assert provider._resolve_model_name("unknown-model") == "unknown-model"
@@ -293,14 +292,15 @@ class TestOpenRouterRegistry:
         models = registry.list_models()
         assert len(models) > 0
         assert "anthropic/claude-opus-4.8" in models
-        assert "openai/o3" in models
+        assert "openai/gpt-6.2-astra" in models
+        assert "openai/o3" not in models
 
         # Should have loaded aliases
         aliases = registry.list_aliases()
         assert len(aliases) > 0
         assert "opus" in aliases
-        assert "o3" in aliases
         assert "sonnet" in aliases
+        assert "kimi" in aliases
 
     def test_registry_capabilities(self):
         """Test registry provides correct capabilities."""
@@ -332,7 +332,7 @@ class TestOpenRouterRegistry:
         # Generic alias resolves to the current curated Sonnet model.
         config = registry.resolve("sonnet")
         assert config is not None
-        assert config.model_name == "anthropic/claude-sonnet-5"
+        assert config.model_name == "anthropic/claude-sonnet-5.5"
 
         # Versioned aliases are intentionally not retained to avoid native Anthropic collisions.
         assert registry.resolve("sonnet4.5") is None

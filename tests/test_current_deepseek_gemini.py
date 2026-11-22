@@ -66,7 +66,10 @@ def test_deepseek_default_respects_available_models(category):
     assert provider.get_preferred_model(category, []) is None
 
 
-@pytest.mark.parametrize("model", ["gemini-3.8-flash", "gemini-3.1-pro-preview"])
+@pytest.mark.parametrize(
+    "model",
+    ["gemini-3.8-flash", "gemini-4-hydrogen", "gemini-4-neon", "gemini-4-carbon", "gemini-4-argon"],
+)
 @pytest.mark.parametrize("mode,expected", [("minimal", "low"), ("medium", "medium"), ("max", "high")])
 @pytest.mark.parametrize("path", ["interactions", "fallback", "images"])
 def test_gemini_current_models_send_supported_thinking_levels(monkeypatch, model, mode, expected, path):
@@ -97,18 +100,28 @@ def test_gemini_current_models_send_supported_thinking_levels(monkeypatch, model
 def test_gemini_catalog_and_category_defaults():
     provider = GeminiModelProvider("test-key")
     assert provider.get_capabilities("flash").model_name == "gemini-3.8-flash"
-    for retired in ("gemini-2.0-flash", "gemini-2.0-flash-lite", "flash-2.0", "flashlite"):
+    assert provider.get_capabilities("argon").model_name == "gemini-4-argon"
+    for retired in (
+        "gemini-2.0-flash",
+        "gemini-2.0-flash-lite",
+        "flash-2.0",
+        "flashlite",
+        "gemini-2.5-flash",
+        "gemini-2.5-pro",
+        "gemini-3.1-pro-preview",
+    ):
         assert not provider.validate_model_name(retired)
-    for legacy in ("gemini-2.5-flash", "gemini-2.5-pro"):
-        assert "legacy" in provider.get_capabilities(legacy).description
     allowed = list(provider.get_all_model_capabilities())
     assert provider.get_preferred_model(ToolModelCategory.BALANCED, allowed) == "gemini-3.8-flash"
     assert provider.get_preferred_model(ToolModelCategory.FAST_RESPONSE, allowed) == "gemini-3.8-flash"
-    assert provider.get_preferred_model(ToolModelCategory.EXTENDED_REASONING, allowed) == "gemini-3.1-pro-preview"
-    assert provider.get_preferred_model(ToolModelCategory.BALANCED, ["gemini-2.5-flash"]) == "gemini-2.5-flash"
+    assert provider.get_preferred_model(ToolModelCategory.EXTENDED_REASONING, allowed) == "gemini-4-argon"
+    assert provider.get_preferred_model(ToolModelCategory.BALANCED, ["gemini-4-neon"]) == "gemini-4-neon"
 
 
-@pytest.mark.parametrize("model", ["gemini-3.8-flash", "gemini-3.1-pro-preview", "gemini-2.5-flash", "gemini-2.5-pro"])
+@pytest.mark.parametrize(
+    "model",
+    ["gemini-3.8-flash", "gemini-4-hydrogen", "gemini-4-neon", "gemini-4-carbon", "gemini-4-argon"],
+)
 @pytest.mark.parametrize("path", ["interactions", "generate_content", "fallback", "images"])
 def test_gemini_omitted_thinking_uses_upstream_default(monkeypatch, model, path):
     monkeypatch.setenv("VOX_GEMINI_USE_INTERACTIONS", "false" if path == "generate_content" else "true")

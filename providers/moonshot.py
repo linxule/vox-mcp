@@ -21,6 +21,29 @@ class MoonshotProvider(OpenAICompatibleProvider):
 
     # Define Kimi models with their capabilities
     MODEL_CAPABILITIES = {
+        # Native contract: Kimi K3.1 Pro / K3 (max_completion_tokens, low/high/max effort, default max)
+        "kimi-k3.1-pro": ModelCapabilities(
+            provider=ProviderType.MOONSHOT,
+            model_name="kimi-k3.1-pro",
+            friendly_name="Kimi K3.1 Pro",
+            context_window=1_048_576,
+            max_output_tokens=1_048_576,
+            output_token_parameter="max_completion_tokens",
+            supports_temperature=False,
+            unsupported_params=["top_p", "presence_penalty", "frequency_penalty", "n"],
+            supports_json_mode=True,
+            supports_function_calling=True,
+            supports_extended_thinking=True,
+            thinking_constraint=EffortLevelThinkingConstraint(
+                effort_map={"minimal": "low", "low": "low", "medium": "high", "high": "high", "max": "max"},
+                default_mode="max",
+            ),
+            supports_images=True,
+            max_image_size_mb=20.0,
+            aliases=["kimi", "k3.1", "k3.1-pro"],
+            intelligence_score=20,
+            description="Kimi K3.1 Pro (1M context) - Flagship multimodal reasoning; always-on thinking with low/high/max effort",
+        ),
         # Native contract: https://platform.kimi.ai/docs/guide/kimi-k3-quickstart
         "kimi-k3": ModelCapabilities(
             provider=ProviderType.MOONSHOT,
@@ -40,7 +63,7 @@ class MoonshotProvider(OpenAICompatibleProvider):
             ),
             supports_images=True,
             max_image_size_mb=20.0,
-            aliases=["kimi", "k3"],
+            aliases=["k3"],
             intelligence_score=20,
             description="Kimi K3 (1M context) - Multimodal reasoning; always-on thinking with low/high/max effort",
         ),
@@ -93,7 +116,7 @@ class MoonshotProvider(OpenAICompatibleProvider):
 
     def get_preferred_model(self, category, allowed_models: list[str]) -> str | None:
         """Prefer the current flagship while respecting the caller's allowlist."""
-        for model in ["kimi-k3", "kimi-k2.6"]:
+        for model in ["kimi-k3.1-pro", "kimi-k3", "kimi-k2.6"]:
             if model in allowed_models:
                 return model
         return allowed_models[0] if allowed_models else None
@@ -145,10 +168,9 @@ class MoonshotProvider(OpenAICompatibleProvider):
         # enabled for K2.6 below, always on for K3); any caller value is dropped.
         temperature = None
 
-        # Moonshot API requires explicit extra_body to control thinking mode.
-        # Merge into any caller-supplied extra_body so we don't silently drop
-        # the thinking toggle when callers pass other extra_body keys.
-        if resolved_model_name != "kimi-k3" and capabilities.supports_extended_thinking:
+        # Moonshot API requires explicit extra_body to control thinking mode on K2.6.
+        # K3 / K3.1 Pro use always-on thinking with reasoning_effort and no thinking toggle.
+        if not resolved_model_name.startswith("kimi-k3") and capabilities.supports_extended_thinking:
             extra_body = kwargs.setdefault("extra_body", {})
             if isinstance(extra_body, dict):
                 extra_body.setdefault("thinking", {"type": "enabled"})

@@ -135,7 +135,7 @@ class GeminiModelProvider(RegistryBackedProviderMixin, ModelProvider):
 
         Args:
             prompt: The main user prompt/query to send to the model
-            model_name: Canonical model name or its alias (e.g., "gemini-2.5-pro", "flash", "gemini-3.1")
+            model_name: Canonical model name or its alias (e.g., "gemini-4-argon", "flash", "gemini-4-neon")
             system_prompt: Optional system instructions to prepend to the prompt for context/behavior
             temperature: Optional sampling temperature; omitted by default.
             max_output_tokens: Optional maximum number of tokens to generate in the response
@@ -228,9 +228,9 @@ class GeminiModelProvider(RegistryBackedProviderMixin, ModelProvider):
 
         # Add thinking configuration based on model generation
         effective_thinking_mode = thinking_mode
-        if resolved_model_name.startswith("gemini-3"):
-            # Gemini 3+ uses thinking_level (string) instead of thinking_budget (int)
-            # Map thinking_mode to thinking_level (no "max" in ThinkingLevel, map to "high")
+        if resolved_model_name.startswith(("gemini-3", "gemini-4")):
+            # Gemini 3+ and 4+ use thinking_level (string) instead of thinking_budget (int)
+            # Map thinking_mode to thinking_level (google-genai 2.x ThinkingLevel caps at "high")
             level = self._resolve_thinking_level(resolved_model_name, thinking_mode, capabilities)
             effective_thinking_mode = level
             if level is not None:
@@ -386,9 +386,9 @@ class GeminiModelProvider(RegistryBackedProviderMixin, ModelProvider):
         if thinking_mode is None or not getattr(capabilities, "supports_extended_thinking", False):
             return None
         mode = thinking_mode.lower()
-        if resolved_model_name.startswith("gemini-3"):
+        if resolved_model_name.startswith(("gemini-3", "gemini-4")):
             return {"minimal": "low", "low": "low", "medium": "medium", "high": "high", "max": "high"}.get(mode, "high")
-        # Gemini 2.x: only low/high are accepted on the Interactions API.
+        # Legacy Gemini 2.x fallback (for custom/restricted overrides): only low/high are accepted on Interactions.
         return "low" if mode in ("minimal", "low") else "high"
 
     def _generate_via_interactions(
@@ -630,12 +630,12 @@ class GeminiModelProvider(RegistryBackedProviderMixin, ModelProvider):
 
         capability_map = self.get_all_model_capabilities()
 
-        # Explicit preferences avoid lexicographic version ordering and keep
-        # legacy-access-only models out of defaults while respecting allowlists.
+        # Explicit preferences avoid lexicographic version ordering while
+        # respecting caller allowlists.
         preferred = (
-            ("gemini-3.1-pro-preview", "gemini-3.8-flash")
+            ("gemini-4-argon", "gemini-4-carbon", "gemini-4-neon", "gemini-3.8-flash")
             if category == ToolModelCategory.EXTENDED_REASONING
-            else ("gemini-3.8-flash", "gemini-3.1-pro-preview")
+            else ("gemini-3.8-flash", "gemini-4-hydrogen", "gemini-4-neon", "gemini-4-carbon", "gemini-4-argon")
         )
         for model in preferred:
             if model in allowed_models:

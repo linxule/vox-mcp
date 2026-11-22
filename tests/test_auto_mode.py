@@ -29,10 +29,10 @@ class TestAutoMode:
             assert config.IS_AUTO_MODE is True
 
             # Test non-auto mode
-            os.environ["DEFAULT_MODEL"] = "gemini-3.1"
+            os.environ["DEFAULT_MODEL"] = "gemini-4-argon"
             importlib.reload(config)
 
-            assert config.DEFAULT_MODEL == "gemini-3.1"
+            assert config.DEFAULT_MODEL == "gemini-4-argon"
             assert config.IS_AUTO_MODE is False
 
         finally:
@@ -65,7 +65,7 @@ class TestAutoMode:
                         models_with_descriptions[model_name] = description
 
         # Check all expected models are present with meaningful descriptions
-        expected_models = ["flash", "gemini-3.1", "o3", "o3-mini", "o3-pro", "o4-mini"]
+        expected_models = ["gemini-3.8-flash", "gemini-4-argon", "gpt-6.2-astra", "gpt-6.2-sol"]
         for model in expected_models:
             # Model should exist somewhere in the providers
             # Note: Some models might not be available if API keys aren't configured
@@ -112,7 +112,7 @@ class TestAutoMode:
 
         try:
             # Set to a specific model (not auto mode) — must exist in provider registry
-            os.environ["DEFAULT_MODEL"] = "gemini-2.5-pro"
+            os.environ["DEFAULT_MODEL"] = "gemini-4-argon"
             import config
 
             importlib.reload(config)
@@ -310,13 +310,13 @@ class TestAutoMode:
             assert "listmodels" in schema["description"]
 
             # Test normal mode
-            os.environ["DEFAULT_MODEL"] = "gemini-3.1"
+            os.environ["DEFAULT_MODEL"] = "gemini-4-argon"
             importlib.reload(config)
 
             schema = tool.get_model_field_schema()
             assert "enum" not in schema
             assert schema["type"] == "string"
-            assert "'gemini-3.1'" in schema["description"]
+            assert "'gemini-4-argon'" in schema["description"]
             assert "listmodels" in schema["description"]
 
         finally:

@@ -7,6 +7,36 @@
   },
   "models": [
     {
+      "model_name": "anthropic/claude-fable-5.2",
+      "friendly_name": "OpenRouter (anthropic/claude-fable-5.2)",
+      "aliases": [],
+      "intelligence_score": 20,
+      "description": "Anthropic: Claude Fable 5.2 via OpenRouter; gateway-specific limits; Vox local image budget 10 MiB combined (upstream limits vary)",
+      "context_window": 1000000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "supports_temperature": false,
+      "unsupported_params": [
+        "top_p",
+        "frequency_penalty",
+        "presence_penalty",
+        "seed"
+      ],
+      "thinking_constraint": "effort_level",
+      "effort_map": {
+        "minimal": "low",
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "max": "max"
+      },
+      "max_image_size_mb": 10.0
+    },
+    {
       "model_name": "anthropic/claude-fable-5.1",
       "friendly_name": "OpenRouter (anthropic/claude-fable-5.1)",
       "aliases": [],
@@ -69,13 +99,106 @@
       "max_image_size_mb": 10.0
     },
     {
-      "model_name": "google/gemini-3.8-flash",
-      "friendly_name": "OpenRouter (google/gemini-3.8-flash)",
+      "model_name": "anthropic/claude-sonnet-5.5",
+      "friendly_name": "OpenRouter (anthropic/claude-sonnet-5.5)",
       "aliases": [
-        "flash"
+        "sonnet"
       ],
-      "intelligence_score": 17,
-      "description": "Google: Gemini 3.8 Flash via OpenRouter; gateway-specific limits; Vox local image budget 10 MiB combined (upstream limits vary)",
+      "intelligence_score": 18,
+      "description": "Anthropic: Claude Sonnet 5.5 via OpenRouter; gateway-specific limits; Vox local image budget 10 MiB combined (upstream limits vary)",
+      "context_window": 1000000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "supports_temperature": false,
+      "unsupported_params": [
+        "top_p",
+        "frequency_penalty",
+        "presence_penalty",
+        "seed"
+      ],
+      "thinking_constraint": "effort_level",
+      "effort_map": {
+        "minimal": "low",
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "max": "max"
+      },
+      "max_image_size_mb": 10.0
+    },
+    {
+      "model_name": "anthropic/claude-haiku-5.5",
+      "friendly_name": "OpenRouter (anthropic/claude-haiku-5.5)",
+      "aliases": [
+        "haiku"
+      ],
+      "intelligence_score": 15,
+      "description": "Anthropic: Claude Haiku 5.5 via OpenRouter; gateway-specific limits; Vox local image budget 10 MiB combined (upstream limits vary)",
+      "context_window": 1000000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "supports_temperature": false,
+      "unsupported_params": [
+        "top_p",
+        "frequency_penalty",
+        "presence_penalty",
+        "seed"
+      ],
+      "thinking_constraint": "effort_level",
+      "effort_map": {
+        "minimal": "low",
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "max": "max"
+      },
+      "max_image_size_mb": 10.0
+    },
+    {
+      "model_name": "google/gemini-4-argon",
+      "friendly_name": "OpenRouter (google/gemini-4-argon)",
+      "aliases": [
+        "pro"
+      ],
+      "intelligence_score": 20,
+      "description": "Google: Gemini 4 Argon via OpenRouter; gateway-specific limits; Vox local image budget 10 MiB combined (upstream limits vary)",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "supports_temperature": false,
+      "unsupported_params": [
+        "top_p",
+        "frequency_penalty",
+        "presence_penalty"
+      ],
+      "thinking_constraint": "effort_level",
+      "effort_map": {
+        "minimal": "low",
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "max": "high"
+      },
+      "max_image_size_mb": 10.0
+    },
+    {
+      "model_name": "google/gemini-4-carbon",
+      "friendly_name": "OpenRouter (google/gemini-4-carbon)",
+      "aliases": [],
+      "intelligence_score": 20,
+      "description": "Google: Gemini 4 Carbon via OpenRouter; gateway-specific limits; Vox local image budget 10 MiB combined (upstream limits vary)",
       "context_window": 1048576,
       "max_output_tokens": 65536,
       "supports_extended_thinking": true,
@@ -99,13 +222,69 @@
       "max_image_size_mb": 10.0
     },
     {
-      "model_name": "google/gemini-3.1-pro-preview",
-      "friendly_name": "OpenRouter (google/gemini-3.1-pro-preview)",
-      "aliases": [
-        "pro"
-      ],
+      "model_name": "google/gemini-4-neon",
+      "friendly_name": "OpenRouter (google/gemini-4-neon)",
+      "aliases": [],
       "intelligence_score": 19,
-      "description": "Google: Gemini 3.1 Pro Preview via OpenRouter; gateway-specific limits; Vox local image budget 10 MiB combined (upstream limits vary)",
+      "description": "Google: Gemini 4 Neon via OpenRouter; gateway-specific limits; Vox local image budget 10 MiB combined (upstream limits vary)",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "unsupported_params": [
+        "frequency_penalty",
+        "presence_penalty"
+      ],
+      "thinking_constraint": "effort_level",
+      "effort_map": {
+        "minimal": "low",
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "max": "high"
+      },
+      "max_image_size_mb": 10.0
+    },
+    {
+      "model_name": "google/gemini-4-hydrogen",
+      "friendly_name": "OpenRouter (google/gemini-4-hydrogen)",
+      "aliases": [],
+      "intelligence_score": 18,
+      "description": "Google: Gemini 4 Hydrogen via OpenRouter; gateway-specific limits; Vox local image budget 10 MiB combined (upstream limits vary)",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "unsupported_params": [
+        "frequency_penalty",
+        "presence_penalty"
+      ],
+      "thinking_constraint": "effort_level",
+      "effort_map": {
+        "minimal": "low",
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "max": "high"
+      },
+      "max_image_size_mb": 10.0
+    },
+    {
+      "model_name": "google/gemini-3.8-flash",
+      "friendly_name": "OpenRouter (google/gemini-3.8-flash)",
+      "aliases": [
+        "flash"
+      ],
+      "intelligence_score": 17,
+      "description": "Google: Gemini 3.8 Flash via OpenRouter; gateway-specific limits; Vox local image budget 10 MiB combined (upstream limits vary)",
       "context_window": 1048576,
       "max_output_tokens": 65536,
       "supports_extended_thinking": true,
@@ -156,11 +335,36 @@
       "max_image_size_mb": 10.0
     },
     {
-      "model_name": "moonshotai/kimi-k3",
-      "friendly_name": "OpenRouter (moonshotai/kimi-k3)",
+      "model_name": "moonshotai/kimi-k3.1-pro",
+      "friendly_name": "OpenRouter (moonshotai/kimi-k3.1-pro)",
       "aliases": [
         "kimi"
       ],
+      "intelligence_score": 20,
+      "description": "MoonshotAI: Kimi K3.1 Pro via OpenRouter; gateway-specific limits; Vox local image budget 10 MiB combined (upstream limits vary)",
+      "context_window": 1048576,
+      "max_output_tokens": 943718,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "unsupported_params": [],
+      "thinking_constraint": "effort_level",
+      "effort_map": {
+        "minimal": "low",
+        "low": "low",
+        "medium": "high",
+        "high": "high",
+        "max": "max"
+      },
+      "max_image_size_mb": 10.0
+    },
+    {
+      "model_name": "moonshotai/kimi-k3",
+      "friendly_name": "OpenRouter (moonshotai/kimi-k3)",
+      "aliases": [],
       "intelligence_score": 19,
       "description": "MoonshotAI: Kimi K3 via OpenRouter; gateway-specific limits; Vox local image budget 10 MiB combined (upstream limits vary)",
       "context_window": 1048576,
@@ -238,6 +442,66 @@
         "medium": "medium",
         "high": "high",
         "max": "xhigh"
+      },
+      "max_image_size_mb": 10.0
+    },
+    {
+      "model_name": "openai/gpt-6.2-astra",
+      "friendly_name": "OpenRouter (openai/gpt-6.2-astra)",
+      "aliases": [],
+      "intelligence_score": 20,
+      "description": "OpenAI: GPT-6.2 Astra via OpenRouter; gateway-specific limits; Vox local image budget 10 MiB combined (upstream limits vary)",
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "supports_temperature": false,
+      "unsupported_params": [
+        "top_p",
+        "frequency_penalty",
+        "presence_penalty",
+        "stop"
+      ],
+      "thinking_constraint": "effort_level",
+      "effort_map": {
+        "minimal": "low",
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "max": "max"
+      },
+      "max_image_size_mb": 10.0
+    },
+    {
+      "model_name": "openai/gpt-6.2-sol",
+      "friendly_name": "OpenRouter (openai/gpt-6.2-sol)",
+      "aliases": [],
+      "intelligence_score": 19,
+      "description": "OpenAI: GPT-6.2 Sol via OpenRouter; gateway-specific limits; Vox local image budget 10 MiB combined (upstream limits vary)",
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "supports_temperature": false,
+      "unsupported_params": [
+        "top_p",
+        "frequency_penalty",
+        "presence_penalty",
+        "stop"
+      ],
+      "thinking_constraint": "effort_level",
+      "effort_map": {
+        "minimal": "low",
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "max": "max"
       },
       "max_image_size_mb": 10.0
     },
@@ -364,9 +628,7 @@
     {
       "model_name": "anthropic/claude-sonnet-5",
       "friendly_name": "OpenRouter (anthropic/claude-sonnet-5)",
-      "aliases": [
-        "sonnet"
-      ],
+      "aliases": [],
       "intelligence_score": 17,
       "description": "Claude Sonnet 5 via OpenRouter; Vox local image budget 10 MiB combined (upstream limits vary)",
       "context_window": 1000000,
@@ -381,9 +643,7 @@
     {
       "model_name": "anthropic/claude-haiku-4.5",
       "friendly_name": "OpenRouter (anthropic/claude-haiku-4.5)",
-      "aliases": [
-        "haiku"
-      ],
+      "aliases": [],
       "intelligence_score": 13,
       "description": "Claude Haiku 4.5 via OpenRouter; Vox local image budget 10 MiB combined (upstream limits vary)",
       "context_window": 200000,
@@ -393,126 +653,6 @@
       "supports_streaming": true,
       "supports_function_calling": true,
       "supports_images": true,
-      "max_image_size_mb": 10.0
-    },
-    {
-      "model_name": "openai/o3",
-      "friendly_name": "OpenRouter (openai/o3)",
-      "aliases": [
-        "o3"
-      ],
-      "intelligence_score": 16,
-      "description": "OpenAI O3 via OpenRouter",
-      "context_window": 200000,
-      "max_output_tokens": 100000,
-      "supports_extended_thinking": false,
-      "supports_system_prompts": true,
-      "supports_streaming": true,
-      "supports_function_calling": true,
-      "supports_temperature": false,
-      "temperature_constraint": "fixed",
-      "unsupported_params": [
-        "max_tokens",
-        "top_p",
-        "frequency_penalty",
-        "presence_penalty"
-      ]
-    },
-    {
-      "model_name": "openai/o3-mini",
-      "friendly_name": "OpenRouter (openai/o3-mini)",
-      "aliases": [
-        "o3-mini",
-        "o3mini"
-      ],
-      "intelligence_score": 14,
-      "description": "OpenAI O3-mini via OpenRouter",
-      "context_window": 200000,
-      "max_output_tokens": 100000,
-      "supports_extended_thinking": false,
-      "supports_system_prompts": true,
-      "supports_streaming": true,
-      "supports_function_calling": true,
-      "supports_temperature": false,
-      "temperature_constraint": "fixed",
-      "unsupported_params": [
-        "max_tokens",
-        "top_p",
-        "frequency_penalty",
-        "presence_penalty"
-      ]
-    },
-    {
-      "model_name": "openai/o4-mini",
-      "friendly_name": "OpenRouter (openai/o4-mini)",
-      "aliases": [
-        "o4-mini",
-        "o4mini"
-      ],
-      "intelligence_score": 15,
-      "description": "OpenAI O4-mini via OpenRouter",
-      "context_window": 200000,
-      "max_output_tokens": 100000,
-      "supports_extended_thinking": false,
-      "supports_system_prompts": true,
-      "supports_streaming": true,
-      "supports_function_calling": true,
-      "supports_temperature": false,
-      "temperature_constraint": "fixed",
-      "unsupported_params": [
-        "max_tokens",
-        "top_p",
-        "frequency_penalty",
-        "presence_penalty"
-      ]
-    },
-    {
-      "model_name": "openai/gpt-4.1",
-      "friendly_name": "OpenRouter (openai/gpt-4.1)",
-      "aliases": [
-        "gpt4.1"
-      ],
-      "intelligence_score": 14,
-      "description": "OpenAI GPT-4.1 via OpenRouter",
-      "context_window": 1048576,
-      "max_output_tokens": 32768,
-      "supports_extended_thinking": false,
-      "supports_system_prompts": true,
-      "supports_streaming": true,
-      "supports_function_calling": true,
-      "supports_json_mode": true,
-      "supports_temperature": true
-    },
-    {
-      "model_name": "google/gemini-2.5-flash",
-      "friendly_name": "OpenRouter (google/gemini-2.5-flash)",
-      "aliases": [],
-      "intelligence_score": 14,
-      "description": "Gemini 2.5 Flash via OpenRouter; Vox local image budget 10 MiB combined (upstream limits vary)",
-      "context_window": 1048576,
-      "max_output_tokens": 65536,
-      "supports_extended_thinking": true,
-      "supports_system_prompts": true,
-      "supports_streaming": true,
-      "supports_function_calling": true,
-      "supports_images": true,
-      "supports_temperature": true,
-      "max_image_size_mb": 10.0
-    },
-    {
-      "model_name": "google/gemini-2.5-pro",
-      "friendly_name": "OpenRouter (google/gemini-2.5-pro)",
-      "aliases": [],
-      "intelligence_score": 18,
-      "description": "Gemini 2.5 Pro via OpenRouter; Vox local image budget 10 MiB combined (upstream limits vary)",
-      "context_window": 1048576,
-      "max_output_tokens": 65536,
-      "supports_extended_thinking": true,
-      "supports_system_prompts": true,
-      "supports_streaming": true,
-      "supports_function_calling": true,
-      "supports_images": true,
-      "supports_temperature": true,
       "max_image_size_mb": 10.0
     },
     {
@@ -526,6 +666,7 @@
       "intelligence_score": 18,
       "description": "Grok 4.5 via OpenRouter - X.AI's flagship; Vox local image budget 10 MiB combined (upstream limits vary)",
       "context_window": 500000,
+      "max_output_tokens": 450000,
       "supports_extended_thinking": true,
       "supports_system_prompts": true,
       "supports_streaming": true,
@@ -545,6 +686,7 @@
       "intelligence_score": 17,
       "description": "Grok 4.3 via OpenRouter - 1M context; Vox local image budget 10 MiB combined (upstream limits vary)",
       "context_window": 1000000,
+      "max_output_tokens": 450000,
       "supports_extended_thinking": true,
       "supports_system_prompts": true,
       "supports_streaming": true,
@@ -552,27 +694,6 @@
       "supports_images": true,
       "supports_temperature": true,
       "max_image_size_mb": 10.0
-    },
-    {
-      "model_name": "deepseek/deepseek-r1-0528",
-      "friendly_name": "OpenRouter (deepseek/deepseek-r1-0528)",
-      "aliases": [
-        "r1"
-      ],
-      "intelligence_score": 16,
-      "description": "DeepSeek R1 via OpenRouter",
-      "context_window": 65536,
-      "max_output_tokens": 32768,
-      "supports_extended_thinking": true,
-      "supports_system_prompts": false,
-      "supports_streaming": true,
-      "supports_function_calling": false,
-      "supports_temperature": false,
-      "temperature_constraint": "fixed",
-      "unsupported_params": [
-        "stop",
-        "presence_penalty"
-      ]
     },
     {
       "model_name": "mistralai/mistral-large-2512",
@@ -592,25 +713,6 @@
       "supports_temperature": true,
       "supports_images": true,
       "max_image_size_mb": 10.0
-    },
-    {
-      "model_name": "openai/gpt-4o-2024-05-13",
-      "friendly_name": "GPT-4o (OG)",
-      "aliases": [
-        "gpt-4o",
-        "chatgpt",
-        "4o"
-      ],
-      "intelligence_score": 12,
-      "description": "GPT-4o OG (May 2024) - The original that changed everything, multimodal with vision, 4K output limit",
-      "context_window": 128000,
-      "max_output_tokens": 4096,
-      "supports_extended_thinking": false,
-      "supports_json_mode": true,
-      "supports_function_calling": true,
-      "supports_images": true,
-      "max_image_size_mb": 20.0,
-      "supports_temperature": true
     }
   ]
 }

@@ -21,7 +21,10 @@ def chat_response(model):
     )
 
 
-@pytest.mark.parametrize("model", ["claude-fable-5-1", "claude-opus-5-5"])
+@pytest.mark.parametrize(
+    "model",
+    ["claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"],
+)
 @pytest.mark.parametrize("mode,effort", [(None, None), ("minimal", "low"), ("medium", "medium"), ("max", "max")])
 def test_adaptive_claude_uses_effort_and_ignores_empty_thinking(model, mode, effort):
     with patch("providers.anthropic.Anthropic") as sdk:
@@ -54,22 +57,26 @@ def test_adaptive_claude_uses_effort_and_ignores_empty_thinking(model, mode, eff
 def test_versioned_claude_aliases_do_not_upgrade_silently():
     with patch("providers.anthropic.Anthropic"):
         provider = AnthropicModelProvider("test-key")
-    assert provider.get_capabilities("fable").model_name == "claude-fable-5-1"
+    assert provider.get_capabilities("fable").model_name == "claude-fable-5-2"
+    assert provider.get_capabilities("fable5.1").model_name == "claude-fable-5-1"
     assert provider.get_capabilities("fable5").model_name == "claude-fable-5"
+    assert provider.get_capabilities("sonnet5.5").model_name == "claude-sonnet-5-5"
+    assert provider.get_capabilities("haiku5.5").model_name == "claude-haiku-5-5"
     assert provider.get_capabilities("opus4.8").model_name == "claude-opus-4-8"
     assert provider.get_capabilities("opus5.5").model_name == "claude-opus-5-5"
     assert provider.get_capabilities("opus3").model_name == "claude-3-opus-20240229"
 
 
+@pytest.mark.parametrize("requested,expected", [("kimi", "kimi-k3.1-pro"), ("k3", "kimi-k3")])
 @pytest.mark.parametrize("mode,effort", [(None, None), ("minimal", "low"), ("medium", "high"), ("max", "max")])
-def test_k3_wire_contract(mode, effort):
+def test_k3_wire_contract(requested, expected, mode, effort):
     with patch("providers.openai_compatible.OpenAI") as sdk:
         client = sdk.return_value
-        client.chat.completions.create.return_value = chat_response("kimi-k3")
+        client.chat.completions.create.return_value = chat_response(expected)
         provider = MoonshotProvider("test-key")
         provider.generate_content(
             prompt="hello",
-            model_name="kimi",
+            model_name=requested,
             max_output_tokens=700,
             thinking_mode=mode,
             temperature=0.4,
@@ -78,7 +85,7 @@ def test_k3_wire_contract(mode, effort):
             frequency_penalty=1,
         )
     wire = client.chat.completions.create.call_args.kwargs
-    assert wire["model"] == "kimi-k3"
+    assert wire["model"] == expected
     assert wire["max_completion_tokens"] == 700
     assert {"max_tokens", "temperature", "top_p", "presence_penalty", "frequency_penalty", "extra_body"}.isdisjoint(
         wire

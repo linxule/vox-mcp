@@ -140,18 +140,29 @@ def test_temperature_support_does_not_imply_every_penalty_is_accepted(mock_opena
 
 
 @patch("providers.openai_compatible.OpenAI")
-def test_o3_still_drops_max_tokens_because_it_now_says_so(mock_openai_class):
+def test_declared_unsupported_max_tokens_is_dropped_on_chat_completions(mock_openai_class):
     """
-    o3 rejects max_tokens on chat/completions (it takes max_completion_tokens).
-    That was true before this change and is true after — the difference is that
-    o3's entry now DECLARES it instead of it being inferred from a temperature flag.
+    A model declaring max_tokens in unsupported_params has max_tokens dropped on
+    chat/completions because its capability entry DECLARES it, rather than it
+    being inferred from a temperature flag.
     """
     mock_client = MagicMock()
     mock_openai_class.return_value = mock_client
-    mock_client.chat.completions.create.return_value = _mock_chat_response("o3")
+    mock_client.chat.completions.create.return_value = _mock_chat_response("declared-cap")
 
     provider = OpenAIModelProvider("test-key")
-    provider.generate_content(prompt="hi", model_name="o3", temperature=0.5, max_output_tokens=256)
+    caps = _caps(
+        "declared-cap",
+        provider=ProviderType.OPENAI,
+        supports_temperature=False,
+        unsupported_params=["max_tokens", "top_p", "frequency_penalty", "presence_penalty"],
+    )
+    with (
+        patch.object(provider, "get_capabilities", return_value=caps),
+        patch.object(provider, "validate_model_name", return_value=True),
+        patch.object(provider, "_resolve_model_name", return_value="declared-cap"),
+    ):
+        provider.generate_content(prompt="hi", model_name="declared-cap", temperature=0.5, max_output_tokens=256)
 
     kwargs = _call_kwargs(mock_client)
     assert "max_tokens" not in kwargs
