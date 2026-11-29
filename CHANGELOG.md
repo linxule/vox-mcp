@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0 — 2026-11-29
+
+### Model selection changes
+
+- Remove Gemini 2.5 Pro, Gemini 2.5 Flash, and their versioned aliases `gemini-2.5` and `flash-2.5` from the built-in native selection. Remove Gemini 2.5 and Gemini 3.1 Pro Preview from the curated OpenRouter list. Retired built-in IDs are not silently mapped to a newer model. An explicitly qualified OpenRouter ID still passes through as supplied; that does not establish availability.
+- Choose Gemini 3.8 Flash for fast or balanced work and Gemini 4 Argon for extended reasoning. Add Gemini 4 Carbon, Neon and Hydrogen, GPT-6.2 Astra and Sol, Claude 5.5 and Fable 5.2 choices, and Kimi K3.1 Pro. The pinned Claude 3 Opus snapshot remains available to select where the account has access. See [model selection and verification](MODEL_SELECTION.md).
+- The native OpenAI selection also removes GPT-5, GPT-4.1, and the older o-series entries. Check any explicit IDs in saved defaults, `DEFAULT_MODEL`, environment allowlists, and prompts before upgrading. Reconnect and use `listmodels` to check the configured choices. Start a new thread with an explicit model if a continued thread names a removed ID; historical thread records retain their original model labels.
+- Clarify how attached files and prior turns reach the selected provider, and how Vox wraps the answer in an MCP result.
+
 ## 0.9.0 — 2026-11-07
 
 - Move to the MCP Python SDK 2.x (`mcp>=2.3.0,<3`). Tool listing and results are unchanged for clients: input-schema violations and tool failures still arrive as `isError` results, not protocol errors. The server also accepts 2026-07-28 protocol connections and reports the same server name and version over both handshakes.

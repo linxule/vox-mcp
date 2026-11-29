@@ -107,7 +107,9 @@ def test_gemini_catalog_and_category_defaults():
         "flash-2.0",
         "flashlite",
         "gemini-2.5-flash",
+        "flash-2.5",
         "gemini-2.5-pro",
+        "gemini-2.5",
         "gemini-3.1-pro-preview",
     ):
         assert not provider.validate_model_name(retired)

@@ -4,13 +4,13 @@ Multi-model AI gateway for [MCP](https://modelcontextprotocol.io) clients.
 
 ## Why
 
-MCP clients like Claude Code, Claude Desktop, and Cursor are locked to their host model. Vox gives them access to every other model — Gemini, GPT, Grok, DeepSeek, Kimi, or your local Ollama — through a single `chat` tool.
+Vox gives MCP clients such as Claude Code, Claude Desktop, and Cursor a single `chat` tool for configured providers and compatible local endpoints. Each provider controls which models an account can use.
 
-The design is deliberately minimal: prompts go to providers unmodified, responses come back unmodified. No system prompt injection. No response formatting. No behavioral directives. The only value Vox adds is routing and conversation memory — everything else is pure passthrough.
+Vox does not add a system prompt or rewrite the model’s answer. It includes the file context you attach and, when you continue a thread, the prior turns. If you switch providers, Vox sends that context to the provider you select. Results carry the answer text and may include Vox continuation metadata.
 
 ## What it does
 
-Send a prompt, optionally attach files or images, pick a model (or let the agent pick), and get back the model's raw response. Conversation threads persist in memory via `continuation_id` for multi-turn exchanges across any provider — start a thread with Gemini, continue it with GPT. Threads are shadow-persisted to disk as JSONL for durability and can be exported as Markdown.
+Send a prompt, optionally attach files or images, and pick a model or let the agent pick. Vox returns the answer text, not the provider’s raw response object. Conversation threads persist in memory via `continuation_id` for multi-turn exchanges across any provider — start a thread with Gemini, continue it with GPT. Threads are shadow-persisted to disk as JSONL for durability and can be exported as Markdown.
 
 **3 tools:**
 
@@ -42,7 +42,7 @@ Neon, Hydrogen), GPT-6.2 Sol, GPT-6 Astra/Sol/Luna, Grok 4.7, Claude Fable 5.2/5
 Sonnet 5.5/5, Haiku 5.5/4.5, and Kimi K3 remain selectable. Claude 3 Opus's pinned
 snapshot is preserved for accounts with access.
 
-See [model selections and verification sources](https://github.com/linxule/vox-mcp/blob/main/MODEL_SELECTION.md) for provider preferences, exact API IDs, and reasoning behavior.
+See [model selections and verification sources](https://github.com/linxule/vox-mcp/blob/v0.10.0/MODEL_SELECTION.md) for provider preferences, exact API IDs, and reasoning behavior.
 
 ## Quick start
 
@@ -69,9 +69,9 @@ Use the environment variable for your preferred provider from the table above.
 Only one provider is required. Connect the server, then ask your agent to call
 `listmodels` to see the models available with your configuration.
 
-For an exact release, use `"args": ["vox-mcp@0.9.0"]`. To refresh a cached
+For an exact release, use `"args": ["vox-mcp@0.10.0"]`. To refresh a cached
 installation, run `uvx --refresh vox-mcp config show`, then reconnect the MCP server.
-A version pinned in your client configuration must be updated there as well.
+Update any version pin in your client configuration as well. Before reconnecting, check the [release notes](https://github.com/linxule/vox-mcp/blob/v0.10.0/CHANGELOG.md#0100--2026-11-29) for removed IDs and aliases.
 
 ### Source checkout
 

@@ -111,6 +111,15 @@ class TestOpenRouterProvider:
         assert provider._resolve_model_name("unknown-model") == "unknown-model"
         assert provider._resolve_model_name("custom/model-v2") == "custom/model-v2"
 
+    def test_gemini_2_5_is_not_in_curated_selection(self):
+        provider = OpenRouterProvider(api_key="test-key")
+        listed = provider.list_models(respect_restrictions=False)
+        assert "google/gemini-3.8-flash" in listed
+        for retired in ("google/gemini-2.5-flash", "google/gemini-2.5-pro"):
+            assert retired not in listed
+            # Explicit third-party routes still pass through unchanged.
+            assert provider.get_capabilities(retired).model_name == retired
+
     def test_openrouter_registration(self):
         """Test OpenRouter can be registered and retrieved."""
         with patch.dict(os.environ, {"OPENROUTER_API_KEY": "test-key"}):
