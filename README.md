@@ -46,6 +46,8 @@ See [model selections and verification sources](https://github.com/linxule/vox-m
 
 ## Quick start
 
+This checkout requires Python 3.11 or newer. If you still need Python 3.10, use `uvx vox-mcp@0.10.0`.
+
 ### Published package
 
 With [uv](https://docs.astral.sh/uv/) installed, add Vox to your MCP client's
@@ -327,7 +329,7 @@ a configured account and has not been exercised as part of the release checks.
 Dependencies are maintained in `pyproject.toml` and `uv.lock`; Dependabot updates
 the lock through its `uv` integration while respecting the supported version ranges.
 Changing those ranges requires a deliberate compatibility review. CI checks the lockfile, runs the offline test
-suite on Python 3.10 and 3.13, and audits locked packages with `pip-audit`.
+suite on Python 3.11 and 3.13, and audits locked packages with `pip-audit`.
 The supported SDK lines are MCP 2.x, OpenAI 2.x, and Anthropic 0.x.
 Provider major upgrades are kept separate from dependency maintenance.
 

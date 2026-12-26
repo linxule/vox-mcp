@@ -24,7 +24,7 @@ uv run pytest                       # run tests (321 tests)
 The project uses [Ruff](https://docs.astral.sh/ruff/) for linting and formatting:
 
 - Line length: 120
-- Target: Python 3.10+
+- Runtime: Python 3.11+ (Ruff still checks for Python 3.10 syntax compatibility)
 - Rules: E, W, F, I, B, C4, UP
 
 Run before submitting:
