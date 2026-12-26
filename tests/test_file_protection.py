@@ -276,9 +276,9 @@ class TestIntegrationScenarios:
         node_modules.mkdir()
         (node_modules / "package.json").write_text("{}")
 
-        # Mock is_mcp_directory for this test
+        # Only the nested clone is the server; tmp_path may itself be under vox-mcp.
         def mock_is_mcp(path):
-            return "vox-mcp" in str(path)
+            return Path(path).is_relative_to(mcp)
 
         with patch("utils.file_utils.is_mcp_directory", side_effect=mock_is_mcp):
             files = expand_paths([str(user_project)])
@@ -291,7 +291,7 @@ class TestIntegrationScenarios:
         assert any("src/app.py" in p for p in file_paths)
 
         # MCP files should NOT be included
-        assert not any("vox-mcp" in p for p in file_paths)
+        assert not any(Path(p).is_relative_to(mcp) for p in file_paths)
         assert not any("server.py" in p for p in file_paths)
 
         # node_modules should NOT be included
