@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Python 3.11 or newer is now required for MCP SDK 2.4.1. On Python 3.10, stay on Vox MCP 0.10.0 until you can upgrade Python.
+- Refresh the development lock, including the file cache used by the dependency checker.
+
 ## 0.10.0 — 2026-11-29
 
 ### Model selection changes
