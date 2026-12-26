@@ -26,10 +26,11 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v7
         with:
+          python-version: ${{ matrix.python-version }}
           enable-cache: true
 
       - name: Sync dependencies (validate lockfile)
-        run: uv sync --locked --dev --python ${{ matrix.python-version }}
+        run: uv sync --locked --dev
 
       - name: Ruff lint
         run: uv run ruff check
